@@ -1,7 +1,7 @@
 /* Currículo em diálogo: cache restrito a esta instalação. */
 const ROOT = new URL('./', self.location.href);
 const PREFIX = 'curriculo-em-dialogo:' + ROOT.pathname + ':';
-const VERSION = PREFIX + '08e5cfa34fa8a0';
+const VERSION = PREFIX + '9ecd2130f4a83a';
 const files = ["index.html", "manifest.webmanifest", "assets/caderno.pdf", "assets/Curriculo_em_Dialogo_Offline.html", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "icons/maskable-192.png", "icons/maskable-512.png"].map(path => new URL(path, ROOT).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));

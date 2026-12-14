@@ -338,9 +338,41 @@ details.wz-tip p{font-size:.95rem;color:var(--muted);margin:4px 0 10px}
  .wz-bar .btn{flex:1 1 auto!important}
 }
 .wz-steps button:before,.wz-steps button:after{content:none!important;display:none!important}
+
+#baixar{display:inline-flex;flex:none;align-items:center;min-height:44px;padding:10px 17px;font-size:1rem;background:var(--teal);color:white;border:none}
+#baixar:hover{background:#0a3836}
+#downloads{width:min(28rem,calc(100vw - 24px));max-height:90vh;max-height:90dvh;padding:clamp(16px,5vw,26px);margin:auto;border:none;border-radius:22px;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+#downloads::backdrop{background:rgba(10,38,38,.52)}
+body:has(#downloads[open]){overflow:hidden}
+.dl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.dl-head h2{margin:0;font:600 1.55rem/1.2 var(--serif);color:var(--teal)}
+#dl-close{border:0;background:var(--pale);color:var(--teal);display:grid;place-items:center;border-radius:50%;width:44px;height:44px;padding:0;flex:none;cursor:pointer}
+.dl-choice{display:flex;align-items:center;gap:14px;color:var(--teal);background:white;width:100%;padding:15px 16px;font:inherit;line-height:1.35;text-align:left;text-decoration:none;border:1px solid var(--line);border-radius:16px;cursor:pointer;margin-top:10px}
+.dl-choice svg{flex:none}
+.dl-choice small{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+.dl-choice:hover{border-color:var(--teal)}
+#dl-app{background:var(--teal);color:#fff}
+#dl-app small{color:#e7f3ef}
+#dl-app:hover{background:#0a3836}
+#downloads [hidden]{display:none!important}
+#dl-help{font-size:1rem;padding:12px 6px 4px;line-height:1.5}
+#dl-help p,#dl-state{margin:0 0 8px}
+#dl-note{font-size:.91rem;color:var(--muted);line-height:1.45;margin:15px 4px 0}
+#downloads :focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+@media(max-width:760px){#baixar{margin-left:auto;padding:10px 14px;font-size:.94rem}header{gap:8px}.brand{gap:7px}}
+@media(min-width:761px) and (max-width:1000px){#baixar{font-size:.9rem;padding:9px 12px}#nav a{padding:10px 7px}header{gap:5px}.brand{font-size:1rem;gap:6px}}
 </style></head>
 <body><a class="skip" href="#main">Ir ao conteúdo</a>
-<header><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><svg width="43" height="46" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="10" r="7" fill="#CE714B"/><path d="M3 14Q18 15 24 28Q30 15 45 14V35Q32 35 24 44Q16 35 3 35Z" fill="#145755"/><path d="M8 21Q20 25 24 40Q27 26 40 21M8 27Q17 30 21 37M40 27Q31 30 27 37" stroke="#fffaf3" stroke-width="1.7"/></svg></span><span>Currículo em diálogo<small>Flexibilização curricular · Ensino Médio</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Principal"><a href="#sumario">Caderno</a><a href="#acervo">Busca e exemplos</a><a href="#trilha">Trilha</a><a href="#barreiras">Barreiras</a><a href="#planejar">Registros</a><a href="#p6">Equipe</a><a href="#p15">Pesquisa</a><a class="nav-download" href="assets/caderno.pdf" download>Baixar PDF</a></nav></header>
+<header><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><svg width="43" height="46" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="10" r="7" fill="#CE714B"/><path d="M3 14Q18 15 24 28Q30 15 45 14V35Q32 35 24 44Q16 35 3 35Z" fill="#145755"/><path d="M8 21Q20 25 24 40Q27 26 40 21M8 27Q17 30 21 37M40 27Q31 30 27 37" stroke="#fffaf3" stroke-width="1.7"/></svg></span><span>Currículo em diálogo<small>Flexibilização curricular · Ensino Médio</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Principal"><a href="#sumario">Caderno</a><a href="#acervo">Busca e exemplos</a><a href="#trilha">Trilha</a><a href="#barreiras">Barreiras</a><a href="#planejar">Registros</a><a href="#p6">Equipe</a><a href="#p15">Pesquisa</a><a class="nav-download" href="assets/caderno.pdf" download>Baixar PDF</a></nav><button id="baixar" class="btn i-left" data-ic="down" type="button" aria-haspopup="dialog" aria-controls="downloads">Baixar</button></header>
+<dialog id="downloads" aria-labelledby="dl-title" class="screen">
+<div class="dl-head"><h2 id="dl-title">O que deseja baixar?</h2><button type="button" id="dl-close" aria-label="Fechar" autofocus><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+<p id="dl-state" role="status" hidden></p>
+<button id="dl-app" class="dl-choice" type="button" aria-controls="dl-help" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4M10 5h4"/></svg><span><b>Instalar o app</b><small>Abra a ferramenta pela tela inicial.</small></span></button>
+<div id="dl-help" hidden role="region" aria-label="Como instalar"></div>
+<a class="dl-choice" href="assets/caderno.pdf" download="Caderno_Curriculo_em_Dialogo.pdf"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 2H14L19 7V22H5ZM14 2V7H19M8 12H16M8 16H14"/></svg><span><b>Baixar caderno em PDF</b><small>18 páginas · 225 KB</small></span></a>
+<a class="dl-choice" href="assets/Curriculo_em_Dialogo_Offline.html" download="Curriculo_em_Dialogo_Offline.html"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9H22M5 6.5H7M9 6.5H11"/></svg><span><b>Baixar versão offline</b><small>Arquivo HTML · 1 MB · Abra no navegador.</small></span></a>
+<p id="dl-note">Se o PDF abrir na tela, use o menu do navegador para salvar uma cópia.</p>
+</dialog>
 <main id="main" tabindex="-1"><div id="status" class="sr" role="status"></div><div id="view"></div></main><div id="impressao"></div>
 <footer><div><strong>Flexibilização curricular no Ensino Médio</strong><p>Luiza Carla Santos Barros · PROFEI / UNEAL<br>Orientação: Profa. Dra. Maria do Socorro Barbosa Macêdo</p></div><div><span class="eyebrow">Produto educacional · 2026</span><p>Versão revista após apreciação docente.<br>Propostas ilustrativas, abertas à análise e à adaptação.</p><p class="note">Esta cópia inclui a camada “Jornada docente” (marcos, diário de ciclos e relatório de percurso), acrescentada à versão offline original, com nova identidade visual, layout para celular e tablet e ajustes de privacidade (LGPD).</p><a href="#pesquisa">Conheça o contexto e os limites do produto</a></div></footer>
 <noscript><p>Ative o JavaScript para navegar no repositório ou <a href="assets/caderno.pdf">consulte o caderno completo em PDF</a>.</p></noscript><!-- Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
@@ -1110,11 +1142,43 @@ const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigat
 const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
  addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});try{navigator.storage?.persist?.()}catch(e){}})}
+let installedHere=false;
+const dl=$('#downloads'),appChoice=$('#dl-app'),dlHints=$('#dl-help');
+function showHints(show){
+ dlHints.hidden=!show;
+ appChoice.setAttribute('aria-expanded',String(show));
+ if(!show)return;
+ const ios='<p><b>iPhone ou iPad:</b> abra o site no Safari, toque em <b>Compartilhar</b> e escolha <b>Adicionar à Tela de Início</b>. Confirme em <b>Adicionar</b>.</p>';
+ const android='<p><b>Android:</b> abra o site no Chrome. No menu <b>⋮</b>, escolha <b>Adicionar à tela inicial</b> ou <b>Instalar app</b> e confirme.</p>';
+ const desktop='<p><b>Computador:</b> no Chrome ou Edge, procure a opção de instalar o site na barra de endereço ou no menu do navegador.</p>';
+ dlHints.innerHTML=(isIOS()?ios:/Android/i.test(navigator.userAgent)?android:desktop)+'<a href="#instalar">Ver instruções para outros aparelhos</a>';
+}
+function refreshDownload(){
+ const installed=isStandalone()||installedHere;
+ appChoice.hidden=installed;
+ $('#dl-state').hidden=!installed;
+ $('#dl-state').textContent=installed?'O app já está instalado.':'';
+ $('#dl-note').textContent=isIOS()?'Se o PDF abrir na tela, toque em Compartilhar e escolha Salvar em Arquivos.':'Se o PDF abrir na tela, use o menu do navegador para salvar uma cópia.';
+ showHints(false);
+}
+$('#baixar').addEventListener('click',()=>{refreshDownload();dl.showModal()});
+$('#dl-close').addEventListener('click',()=>dl.close());
+dl.addEventListener('click',e=>{if(e.target.closest('a[href="#instalar"]'))dl.close();
+ if(e.target===dl){const r=dl.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dl.close()}});
+window.addEventListener('hashchange',()=>{if(dl.open)dl.close()});
+appChoice.addEventListener('click',async()=>{
+ if(!installEvt){showHints(dlHints.hidden);return}
+ const request=installEvt;installEvt=null;
+ try{await request.prompt();const result=await request.userChoice;
+ if(result.outcome==='accepted'){dl.close();return}
+ }catch{}
+ if(!installedHere)showHints(true);
+});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(location.hash==='#instalar')route()});
-addEventListener('appinstalled',()=>{installEvt=null;$('#status').textContent='App instalado.';if(location.hash==='#instalar')route()});
+addEventListener('appinstalled',()=>{installedHere=true;installEvt=null;refreshDownload();if(dl.open)dl.close();$('#status').textContent='App instalado.';if(location.hash==='#instalar')route()});
 function installPage(){
  const web=/^https?:$/.test(location.protocol);
- let top=isStandalone()?box('<strong>Você já está usando o app.</strong> Ele abre pelo ícone na tela inicial e funciona sem internet.')
+ let top=(isStandalone()||installedHere)?box('<strong>Você já está usando o app.</strong> Ele abre pelo ícone na tela inicial e funciona sem internet.')
   :!web?box('Este arquivo foi aberto direto do aparelho. Para instalar como app, abra o endereço publicado pela equipe (com https) no navegador do celular.')
   :installEvt?act(btn('install','Instalar o app',''))
   :'';
