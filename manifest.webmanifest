@@ -1,0 +1,26 @@
+{
+  "name": "Currículo em diálogo · Flexibilização curricular no Ensino Médio",
+  "short_name": "Currículo",
+  "description": "Repositório de apoio ao planejamento docente e à flexibilização curricular no Ensino Médio. Funciona sem internet; nada é enviado.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./#inicio",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF7F0",
+  "theme_color": "#0E4A48",
+  "categories": ["education"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Planejar uma aula", "url": "./#trilha", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Onde está a barreira?", "url": "./#barreiras", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Minha jornada", "url": "./#jornada", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
